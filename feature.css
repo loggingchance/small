@@ -77,3 +77,23 @@ main{overflow:hidden;background:var(--paper)}
 .photo-compact{max-width:calc(640px + 2rem)}
 @media(max-width:44rem){.mast-inner .library-link{margin-right:0}.mast-inner .mast-cta{max-width:100%}.editorial::before{background-position:center top}.pivot-box .pivot-photo{float:none;width:min(100%,18rem);margin:0 0 .75rem}}
 @media print{.editorial::before{display:none}.hero-photo.boxed{background:none;color:#111}.article,.contents{background:none}}
+
+/* Repeat the original Mount Tabor plate through the article, not just at the top. */
+main {
+  background-color: #e7eadf;
+  background-image: url(assets/map.jpg);
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: clamp(52rem,100vw,115rem) auto;
+}
+.editorial::before { display: none; }
+.article { background: rgba(249,248,239,.49); }
+.contents { background: rgba(249,248,239,.64); }
+@media (max-width: 44rem) {
+  main { background-size: 37rem auto; }
+  .article { background: rgba(249,248,239,.57); }
+}
+@media print {
+  main { background: #fff; }
+  .article { background: none; }
+}
