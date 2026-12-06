@@ -235,3 +235,10 @@ footer .map-credit {padding-top:1rem;}
 }
 .article .section-heading-number { text-align:end; white-space:nowrap; }
 .article .section-heading-label { min-width:0; text-wrap:balance; }
+
+/* Keep the inline return links on layouts that use collapsible contents. */
+.article .back-to-contents { display:none; }
+@media screen and (max-width:61.999rem) {
+  .article .back-to-contents {display:inline-flex;align-items:center;min-height:44px;margin:.25rem 0 .5rem;font-size:.88rem;font-weight:650;}
+  #mobile-contents {scroll-margin-top:1rem;}
+}
