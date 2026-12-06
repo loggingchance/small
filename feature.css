@@ -87,11 +87,11 @@ main {
   background-size: clamp(52rem,100vw,115rem) auto;
 }
 .editorial::before { display: none; }
-.article { background: rgba(249,248,239,.49); }
+.article { background: rgba(249,248,239,.61); }
 .contents { background: rgba(249,248,239,.64); }
 @media (max-width: 44rem) {
   main { background-size: 37rem auto; }
-  .article { background: rgba(249,248,239,.57); }
+  .article { background: rgba(249,248,239,.66); }
 }
 @media print {
   main { background: #fff; }
