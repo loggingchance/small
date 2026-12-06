@@ -225,3 +225,13 @@ footer .map-credit {padding-top:1rem;}
   display:block; width:var(--outline-width); height:auto;
 }
 .summary-figures dt {overflow-wrap:break-word;}
+
+/* Hang the section number left of the title at every line length. */
+.article .section-heading-numbered {
+  display:grid;
+  grid-template-columns:1.52em minmax(0,1fr);
+  column-gap:.14em;
+  align-items:baseline;
+}
+.article .section-heading-number { text-align:end; white-space:nowrap; }
+.article .section-heading-label { min-width:0; text-wrap:balance; }
