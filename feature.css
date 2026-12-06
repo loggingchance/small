@@ -209,3 +209,19 @@ footer .map-credit {padding-top:1rem;}
   .summary-briefing .summary-figures { grid-column:2; grid-row:2 / 4; align-self:start; }
 }
 @media print {.summary-figures {background:#fff;}}
+
+/* Country outlines sit to the left of their figures; labels stay as live text. */
+.summary-figures dl > div {
+  --outline-width: min(29%, 10.6rem);
+  position:relative;
+  padding-inline-start:calc(var(--outline-width) + clamp(.65rem,2vw,1.35rem));
+  min-height:5.6rem;
+  padding-block:clamp(.9rem,2vw,1.35rem);
+  justify-content:center;
+}
+.summary-figures dl > div:last-child { padding-bottom:clamp(.65rem,1.5vw,1.1rem); }
+.summary-figures .summary-country-outline {
+  position:absolute; left:0; top:50%; transform:translateY(-50%);
+  display:block; width:var(--outline-width); height:auto;
+}
+.summary-figures dt {overflow-wrap:break-word;}
