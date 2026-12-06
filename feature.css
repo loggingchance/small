@@ -164,3 +164,48 @@ footer .map-credit {padding-top:1rem;}
   .chart-pair>div:not(.chart-rail) { display:flex; justify-content:space-between; gap:.5rem; margin-top:.2rem; }
 }
 @media print { .contents-compact,.chart-full { display:none; } }
+
+/* Executive summary: reading column and contextual figures. */
+.summary.summary-briefing {
+  --summary-ink:#294759;
+  background:#f7f3e9;
+  border:1px solid #668190;
+  border-radius:4px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:1.05rem;
+  padding:clamp(1.2rem,4vw,2.35rem);
+}
+.summary-briefing .summary-heading { grid-column:1 / -1; }
+.summary-briefing .summary-heading h2 { margin:0 0 .4rem; }
+.summary-briefing .summary-verdict {
+  margin:0; color:var(--summary-ink);
+  font-family:Georgia,serif; font-size:clamp(1.17rem,2vw,1.45rem); font-weight:700;
+}
+.summary-briefing .summary-intro,.summary-briefing .summary-body > :first-child { margin-top:0; }
+.summary-briefing .summary-intro,.summary-briefing .summary-body > :last-child { margin-bottom:0; }
+.summary-figures {
+  padding:clamp(1rem,2.4vw,1.6rem); border:1px solid #8299a4; border-radius:3px;
+  background:#e7edf0;
+  background-image:linear-gradient(rgba(231,237,240,.88),rgba(231,237,240,.93)),url(assets/map-soft.webp);
+  background-position:center; background-size:cover;
+  color:#20394a;
+}
+.summary-figures h3 { margin:0 0 .35rem; font-size:1.23rem; }
+.summary-figures .summary-figures-context { margin:0; font-size:.89rem; line-height:1.45; }
+.summary-figures dl { margin:.95rem 0 0; }
+.summary-figures dl > div { display:flex; flex-direction:column; gap:.35rem; padding:.75rem 0; border-top:1px solid #8199a7; }
+.summary-figures dl > div:last-child { padding-bottom:0; }
+.summary-figures dt { font-size:.91rem; font-weight:700; }
+.summary-figures dd { order:-1; margin:0; font:700 clamp(2.35rem,4.4vw,3.25rem)/1 Georgia,serif; }
+@media screen and (min-width:56rem) {
+  .summary.summary-briefing {
+    grid-template-columns:minmax(0,72ch) minmax(14rem,1fr);
+    column-gap:clamp(1.3rem,4vw,3.3rem);
+    grid-template-rows:auto auto 1fr;
+  }
+  .summary-briefing .summary-intro { grid-column:1; grid-row:2; }
+  .summary-briefing .summary-body { grid-column:1; grid-row:3; }
+  .summary-briefing .summary-figures { grid-column:2; grid-row:2 / 4; align-self:start; }
+}
+@media print {.summary-figures {background:#fff;}}
