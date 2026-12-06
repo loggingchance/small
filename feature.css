@@ -45,7 +45,6 @@ footer{border-top:1px solid var(--line)}
 .hero-inner>*:not(.hero-photo){grid-column:1}
 .hero-photo{grid-column:2;grid-row:1/span 5;align-self:center;margin:0;color:#f7f4e9}.hero-photo img{display:block;width:100%;border-radius:3px}.hero h1{font-size:clamp(3.1rem,8vw,6.5rem)}
 .byline{color:#e0ead9;font-size:.88rem;margin:.65rem 0 0}
-main{background:linear-gradient(180deg,rgba(247,244,233,.88),#f7f4e9 950px),url(assets/map.jpg) center 19rem / min(125rem,155vw) auto no-repeat}
 .boxed{border:1px solid var(--line);border-radius:5px;background:#fffefa;padding:clamp(.5rem,2vw,1rem)}
 .hero-photo.boxed{border-color:#759180;background:#204236}.photo img,.chart img{display:block;width:100%;border-radius:2px}
 .portrait img{max-height:33rem;width:auto;margin:auto}
@@ -54,3 +53,27 @@ main{background:linear-gradient(180deg,rgba(247,244,233,.88),#f7f4e9 950px),url(
 .map-credit{font-size:.8rem;color:#3a5041;padding-bottom:1.4rem}
 a{overflow-wrap:anywhere}
 @media(max-width:44rem){.hero-inner{display:block}.hero-photo{margin-top:1.2rem}.hero-break{display:none}.table-scroll table{min-width:34rem}}
+
+/* Dec. 5 owner review: slate palette, visible historic map and clearer navigation. */
+:root{--paper:#f5f2e8;--ink:#202b32;--forest:#273b4b;--sage:#e2e9e9;--line:#aebbbf}
+a{color:#224c63}
+.hero{background:#273b4b;border-bottom-color:#8ca4b0}
+.kicker,.byline{color:#e0edf0}.kicker span{border-left-color:#96aeb8}
+.hero-photo.boxed{background:#314b5d;border-color:#829eae}
+.mast-inner{font-size:clamp(1rem,1.55vw,1.18rem);gap:.7rem 1.4rem;padding-block:1rem}
+.mast-inner a{font-weight:700}
+.mast-inner .mast-cta{background:#273b4b;color:#fff;border-radius:3px;padding:.55rem .85rem;text-decoration:none}
+.mast-inner .mast-cta:hover{text-decoration:underline}
+.mast-inner .library-link{margin-right:auto}
+main{overflow:hidden;background:var(--paper)}
+.editorial{position:relative;isolation:isolate}
+.editorial::before{position:absolute;z-index:-1;inset:0 auto auto 50%;transform:translateX(-50%);width:100vw;height:clamp(46rem,92vw,84rem);content:"";pointer-events:none;background:linear-gradient(to bottom,rgba(245,242,232,.08) 0%,rgba(245,242,232,.12) 48%,var(--paper) 100%),url(assets/map.jpg) center top / cover no-repeat}
+.contents{background:rgba(245,242,232,.82);padding:.35rem .8rem .5rem}
+.article{background:rgba(245,242,232,.88);border-radius:4px;padding:clamp(.6rem,2vw,1.25rem)}
+.summary,.correction,.sidebar{background:var(--sage);border-left-color:#668190}
+.pivot-box{border:1px solid #647f8c;border-left-width:4px;border-radius:5px;display:flow-root}
+.pivot-box .pivot-photo{float:right;display:block;width:min(43%,18rem);margin:.1rem 0 .7rem 1rem}
+.pivot-box .pivot-photo img{display:block;width:100%;border-radius:3px}
+.photo-compact{max-width:calc(640px + 2rem)}
+@media(max-width:44rem){.mast-inner .library-link{margin-right:0}.mast-inner .mast-cta{max-width:100%}.editorial::before{background-position:center top}.pivot-box .pivot-photo{float:none;width:min(100%,18rem);margin:0 0 .75rem}}
+@media print{.editorial::before{display:none}.hero-photo.boxed{background:none;color:#111}.article,.contents{background:none}}
