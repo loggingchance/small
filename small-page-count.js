@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  if (location.origin !== 'https://small.vtfbs.com' || location.pathname !== '/' || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || !globalThis.crypto?.getRandomValues || typeof fetch !== 'function') return;
+  if (location.origin !== 'https://small.vtfbs.com' || !['/', '/index.html'].includes(location.pathname) || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || !globalThis.crypto?.getRandomValues || typeof fetch !== 'function') return;
   let sent = false;
   const send = () => {
     if (sent || document.prerendering || document.visibilityState !== 'visible') return;
