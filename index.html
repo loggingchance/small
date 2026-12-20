@@ -81,6 +81,37 @@
 <figure class="boxed hero-photo"><img src="assets/hero-blue-sky.jpg" alt="Yellow logging loaders and stacked logs at a landing under blue sky." width="1440" height="1000" loading="eager" fetchpriority="high"><figcaption>Loaders and stacked logs at a landing.</figcaption></figure>    </div>
   </header>
   <div class="wrap editorial">
+<section id="feature-audio" aria-labelledby="feature-audio-label" style="grid-column:1/-1;box-sizing:border-box;margin:0 0 1.15rem;padding:1rem;border:1px solid #657052;border-radius:.5rem;max-width:100%">
+<h2 id="feature-audio-label" style="margin:0 0 .4rem;font-size:1.2rem">Listen to this feature</h2>
+<p id="feature-audio-details" style="margin:.3rem 0">Full-article narration · 70:11</p>
+<audio controls preload="none" aria-labelledby="feature-audio-label" aria-describedby="feature-audio-details" style="display:block;width:100%;max-width:36rem;margin:.55rem 0"><source src="https://shuttered-page-counts.steve760060.chatgpt.site/listen/small.mp3" type="audio/mpeg"></audio>
+<p style="margin:.3rem 0"><a href="https://shuttered-page-counts.steve760060.chatgpt.site/listen/small.mp3?download=1">Open or save the MP3</a></p>
+</section>
+<script>
+(() => {
+ const player=document.querySelector('#feature-audio audio');
+ const onceKey=Symbol.for('vtfbs.featureAudioSent');
+ let previous=0, advancing=0;
+ player.addEventListener('seeking',()=>{previous=player.currentTime;});
+ player.addEventListener('timeupdate',()=>{
+   if(player[onceKey] || player.paused || player.seeking || player.muted || player.volume===0 || !window.crypto?.randomUUID) return;
+   const now=player.currentTime;
+   const step=now-previous;
+   previous=now;
+   if(step<=0 || step>1.5) return;
+   advancing+=step;
+   if(advancing<1) return;
+   player[onceKey]=true;
+   const suffix=new URLSearchParams(location.search).get('counter_qa')==='1' ? '-qa' : '';
+   void fetch('https://shuttered-page-counts.steve760060.chatgpt.site/api/count',{
+     method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
+     headers:{'Content-Type':'text/plain'},
+     body:JSON.stringify({path:'/audio/small'+suffix,event:crypto.randomUUID().replaceAll('-','')})
+   }).catch(()=>{});
+ });
+})();
+</script>
+
     <details class="contents contents-compact"><summary id="mobile-contents">In this report</summary><nav aria-label="In this report"><ul><li><a href="#the-convenience-store-and-the-landing">1. The Convenience Store and the Landing</a></li><li><a href="#who-does-the-work">2. Who Does the Work</a></li><li><a href="#what-the-programs-are-built-to-see">3. What the Programs Are Built to See</a></li><li><a href="#big-facilities-and-the-attention-they-draw">4. Big Facilities and the Attention They Draw</a></li><li><a href="#following-the-money-announced-paid-built-operated-recovered">5. Following the Money: Announced, Paid, Built, Operated, Recovered</a></li><li><a href="#counting-jobs-while-the-shortage-is-labor">6. Counting Jobs While the Shortage Is Labor</a></li><li><a href="#help-that-reached-small-firms">7. Help That Reached Small Firms</a></li><li><a href="#buoyancy-and-the-missing-buyer">8. Buoyancy and the Missing Buyer</a></li><li><a href="#what-a-modest-shift-could-buy-and-how-to-tell-if-it-worked">9. What a Modest Shift Could Buy, and How to Tell If It Worked</a></li><li><a href="#the-case-for-funding-the-big-plant">10. The Case for Funding the Big Plant</a></li><li><a href="#what-each-reader-can-do">11. What Each Stakeholder Can Do</a></li><li><a href="#methods-and-limits">Methods and Limits</a></li><li><a href="#literature-cited">Literature Cited</a></li><li><a href="#figures-and-photographs">Figures and Photographs</a></li></ul></nav></details>
     <aside class="summary summary-briefing" id="executive-summary" aria-labelledby="summary-title">
 <div class="summary-heading"><h2 id="summary-title">Executive summary</h2>
